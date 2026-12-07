@@ -100,7 +100,7 @@ export default async function RaceDetailPage({ params }: { params: Promise<{ slu
         <Link href="/#races">
           <ArrowLeft size={16} /> 대회 목록
         </Link>
-        <span>RACE DETAIL / {race.date.slice(0, 4)}</span>
+        <span>RACE DETAIL</span>
       </div>
       <header className="detail-hero">
         <div className="detail-title">

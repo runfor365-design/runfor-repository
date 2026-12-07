@@ -2177,3 +2177,25 @@ button:disabled {
     grid-template-columns: 1fr;
   }
 }
+.admin-replace-option {
+  display: flex;
+  align-items: flex-start;
+  gap: calc(10px * var(--fs));
+  margin-bottom: calc(14px * var(--fs));
+  padding: calc(12px * var(--fs)) calc(14px * var(--fs));
+  border: 1px solid #e3b4a8;
+  background: #fff7f4;
+}
+.admin-replace-option span {
+  display: grid;
+  gap: calc(4px * var(--fs));
+}
+.admin-replace-option strong {
+  color: #c2410c;
+  font-size: calc(14px * var(--fs));
+}
+.admin-replace-option small {
+  color: var(--muted);
+  font-size: max(var(--fs-min), calc(12px * var(--fs)));
+  line-height: 1.5;
+}

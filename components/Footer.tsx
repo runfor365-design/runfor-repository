@@ -142,7 +142,7 @@ export default function Footer() {
             문의하기
           </button>
         </nav>
-        <small>© {new Date().getFullYear()} RUNFOR. Race information is subject to change.</small>
+        <small>© RUNFOR. Race information is subject to change.</small>
       </div>
 
       {open && (

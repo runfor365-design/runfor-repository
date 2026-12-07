@@ -141,7 +141,7 @@ export default function AdminDashboard({ userEmail }: { userEmail: string }) {
           )}
           {tab === 'races' && <RacesTab races={published} actions={actions} />}
           {tab === 'duplicates' && <DuplicatesTab groups={duplicateGroups} actions={actions} />}
-          {tab === 'upload' && <UploadTab onUploaded={reload} />}
+          {tab === 'upload' && <UploadTab races={races} onUploaded={reload} />}
         </>
       )}
 
