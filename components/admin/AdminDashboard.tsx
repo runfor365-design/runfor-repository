@@ -11,6 +11,16 @@ import RaceEditor, { type EditorMode } from './RaceEditor'
 
 type Tab = 'pending' | 'races' | 'duplicates' | 'upload'
 
+/**
+ * 공개 페이지는 캐시돼 있어서, 저장 후 "첫 방문"에는 예전 화면이 한 번 보이고 그때 새로 만들어진다.
+ * 관리자가 대신 그 첫 방문을 해두면 운영자가 사이트에 들어갈 때는 이미 새 화면이 된다.
+ */
+function warmPublicPages(slugs: string[] = []) {
+  for (const path of ['/', '/sitemap.xml', ...slugs.map((slug) => `/race/${slug}`)]) {
+    fetch(path, { cache: 'no-store' }).catch(() => {})
+  }
+}
+
 export interface RaceActions {
   /** 일부 필드만 고쳐 저장한다. 성공 여부를 돌려준다. */
   save: (slug: string, fields: Partial<AdminRace>) => Promise<boolean>
@@ -27,14 +37,16 @@ export default function AdminDashboard({ userEmail }: { userEmail: string }) {
   const [editing, setEditing] = useState<{ race: AdminRace; mode: EditorMode } | null>(null)
   const [notice, setNotice] = useState<string | null>(null)
 
-  const reload = () =>
-    fetchAllAdminRaces(createClient())
+  const reload = () => {
+    warmPublicPages()
+    return fetchAllAdminRaces(createClient())
       .then((rows) => {
         setRaces(rows)
         setLoadError(null)
       })
       .catch((err: Error) => setLoadError(err.message))
       .finally(() => setLoading(false))
+  }
 
   useEffect(() => {
     fetchAllAdminRaces(createClient())
@@ -61,6 +73,7 @@ export default function AdminDashboard({ userEmail }: { userEmail: string }) {
         return false
       }
       setRaces((prev) => prev.map((race) => (race.slug === slug ? { ...race, ...fields } : race)))
+      warmPublicPages([slug])
       flash('저장했습니다.')
       return true
     },
@@ -79,6 +92,7 @@ export default function AdminDashboard({ userEmail }: { userEmail: string }) {
         return
       }
       setRaces((prev) => prev.filter((item) => item.slug !== race.slug))
+      warmPublicPages([race.slug])
       flash('삭제했습니다.')
     },
     edit: (race, mode = 'edit') => setEditing({ race, mode }),
